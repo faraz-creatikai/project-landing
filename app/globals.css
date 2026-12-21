@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9fe;
+  --foreground: #0a0a2c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-jakarta), var(--font-geist-sans), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────── Custom design tokens ─────────
+   Every --color-* below becomes a Tailwind utility automatically:
+   bg-brand-600, text-ink, border-line, bg-tile-blue, text-icon-blue ... */
+@theme {
+  /* Brand purple */
+  --color-brand-50: #f6f4ff;
+  --color-brand-100: #e3e0fd; /* arrow button / pill bg */
+  --color-brand-200: #d9d4fd; /* big background bubbles */
+  --color-brand-300: #b9aef8;
+  --color-brand-400: #9682f1; /* accent underline end */
+  --color-brand-500: #7456f0;
+  --color-brand-600: #5b35ec; /* headline highlight */
+  --color-brand-700: #4a2fd0; /* urls, arrow icon */
+  --color-brand-800: #3d2aa6;
+
+  /* Text */
+  --color-ink: #0a0a2c; /* headings */
+  --color-body: #4a4a6b; /* hero paragraph, subtitle */
+  --color-muted: #5d5d80; /* card descriptions */
+
+  /* Surfaces */
+  --color-page: #faf9fe;
+  --color-card: #fcfcfe;
+  --color-line: #e8e7f4; /* card borders + dividers */
+
+  /* Card icon tiles: soft background + icon colour pairs */
+  --color-tile-blue: #cfe1fe;
+  --color-icon-blue: #0f55f5;
+  --color-tile-violet: #dcd4fd;
+  --color-icon-violet: #4b23e7;
+  --color-tile-amber: #fee7c8;
+  --color-icon-amber: #fb8c0a;
+  --color-tile-green: #ccf1e7;
+  --color-icon-green: #0a8a64;
+  --color-tile-pink: #fecde1;
+  --color-icon-pink: #e8306c;
+
+  /* Shadows */
+  --shadow-card: 0 4px 22px rgb(91 53 236 / 0.06);
+  --shadow-card-hover: 0 14px 32px -6px rgb(91 53 236 / 0.16);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Fades the cropped illustration into the page on its left + bottom edges */
+.mask-art {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%),
+    linear-gradient(to bottom, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 22%),
+    linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-composite: intersect;
 }
